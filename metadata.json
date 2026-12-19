@@ -1,0 +1,6 @@
+{
+  "name": "Peakline Roofing",
+  "description": "Denver's hail-ready roofing contractor landing page featuring instant roof estimate calculator, project gallery, before/after comparison slider, reviews, and quote request.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

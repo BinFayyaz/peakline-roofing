@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FBF3E6;
+  --color-cream-dark: #F4E8D6;
+  --color-ink: #13243A;
+  --color-ink-deep: #0D1828;
+  --color-ink-mid: #1A2E48;
+  --color-ink-footer: #08111D;
+  --color-amber-brand: #F5A524;
+  --color-amber-hover: #E08E0B;
+  --color-amber-text: #A86300;
+  --color-amber-soft: #FCF3E2;
+  --color-body-txt: #3D4756;
+  --color-muted-txt: #69717F;
+  --color-hairline: #E6D8C2;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-body-txt);
+    background-color: var(--color-cream);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    font-weight: 700;
+    line-height: 1.03;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+  }
+}
+
+/* Custom keyframes matching peakline.thesevenweb.com */
+@keyframes kb-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes float-card {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 2rem));
+  }
+}
+
+@keyframes marquee-scroll-reviews {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 12px));
+  }
+}
+
+.animate-kb {
+  animation: kb-zoom 22s ease-in-out infinite alternate;
+}
+
+.animate-float-card {
+  animation: float-card 6s ease-in-out infinite;
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.animate-marquee {
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-marquee-reviews {
+  animation: marquee-scroll-reviews 46s linear infinite;
+}
+
+.marquee-pause:hover .animate-marquee,
+.marquee-pause:hover .animate-marquee-reviews {
+  animation-play-state: paused;
+}
+
+.eyebrow-line::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--color-amber-brand);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Range input styling for estimator and before/after slider */
+input[type="range"].rfe-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: #EDE5D7;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].rfe-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--color-amber-brand);
+  border: 3px solid #fff;
+  box-shadow: 0 3px 10px rgba(19, 36, 58, 0.3);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].rfe-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].rfe-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--color-amber-brand);
+  border: 3px solid #fff;
+  box-shadow: 0 3px 10px rgba(19, 36, 58, 0.3);
+  cursor: pointer;
+}
+
+/* Subtle architectural corner frame on crew split photo */
+.split-photo-frame::before {
+  content: "";
+  position: absolute;
+  right: -18px;
+  top: -18px;
+  width: 46%;
+  height: 46%;
+  border: 3px solid var(--color-amber-brand);
+  border-radius: 10px;
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kb,
+  .animate-float-card,
+  .animate-marquee,
+  .animate-marquee-reviews {
+    animation: none !important;
+  }
+}
